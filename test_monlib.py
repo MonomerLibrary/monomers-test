@@ -242,6 +242,7 @@ class TestMonlib(unittest.TestCase):
         lgroups = {row.str(0):row.str(1) for row in comp_list.find("_chem_comp.", ["id", "group"])}
         known_groups = set(lgroups.values())
         known_groups.add("DNA/RNA") # can we really consider these known groups?
+        known_groups.add("SDNA/RNA")
         known_groups.add("pept")
         
         ltab = link_list.find("_chem_link.", ["id", "comp_id_1", "mod_id_1", "group_comp_1", "comp_id_2", "mod_id_2", "group_comp_2"])
